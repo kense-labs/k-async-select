@@ -1,0 +1,8 @@
+{
+  "scope": "两个异步任务竞争，取消落败方，记录首个索引和值。支持一次消费或显式取消。",
+  "domain": "两次提交所有 −1 至 2 的索引组合，检查落败方不能覆盖已交付结果。",
+  "mutant": [
+    "fn select_diagnostic(w: Winner&, i: i64) -> const u8[:] { if i < 0 || i > 1 { return \"invalid index\"; } if w.index != -1 || w.consumed { return \"closed\"; } return \"\"; }",
+    "fn select_diagnostic(w: Winner&, i: i64) -> const u8[:] { if i < 0 || i > 1 { return \"invalid index\"; } if w.index < -1 || w.consumed { return \"closed\"; } return \"\"; }"
+  ]
+}
